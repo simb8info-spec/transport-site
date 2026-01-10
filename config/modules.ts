@@ -1,10 +1,13 @@
 export type ModuleKey = "trade" | "cargo" | "taxi" | "passenger";
 
+const envOn = (v: string | undefined) =>
+  (v ?? "true").toLowerCase() === "true";
+
 export const modules: Record<ModuleKey, boolean> = {
-  trade: true,      // Торгівля
-  cargo: true,      // Вантажні перевезення
-  taxi: true,       // Таксі
-  passenger: true,  // Пасажирські перевезення
+  trade: envOn(process.env.NEXT_PUBLIC_MODULE_TRADE),
+  cargo: envOn(process.env.NEXT_PUBLIC_MODULE_CARGO),
+  taxi: envOn(process.env.NEXT_PUBLIC_MODULE_TAXI),
+  passenger: envOn(process.env.NEXT_PUBLIC_MODULE_PASSENGER),
 };
 
 export const moduleLabels: Record<ModuleKey, string> = {
